@@ -1,0 +1,15 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build WebViewApp.csproj -c Release -o out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: WebViewApp
+          path: out
